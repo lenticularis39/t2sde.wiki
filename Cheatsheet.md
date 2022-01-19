@@ -1,5 +1,7 @@
 Note: all of these should be done in the /usr/src/t2-trunk directory.
 
+## Basic
+
 **Installing a new package (dependency auto-resolution)**
 ```
 # scripts/Emerge-Pkg <package>
@@ -8,14 +10,6 @@ Note: all of these should be done in the /usr/src/t2-trunk directory.
 **Installing a new package (without dependencies)**
 ```
 # scripts/Emerge-Pkg -deps=none <package>
-```
-
-**Installing another version of package into /opt**
-```
-# VER=`mine -q <package> | cut -d ' ' -f 2`
-# scripts/Update-Pkg <package> <version>
-# scripts/Build-Pkg -prefix /opt/<package>-<version> <package>=<package>-<version>
-# scripts/Update-Pkg <package> $VER
 ```
 
 **Looking up package by name**
@@ -37,4 +31,24 @@ Note: all of these should be done in the /usr/src/t2-trunk directory.
 **Removing a package (installed or failed build)**
 ```
 # mine -r <package>
+```
+
+## More advanced
+
+**Installing another version of package into /opt**
+```
+# VER=`mine -q <package> | cut -d ' ' -f 2`
+# scripts/Update-Pkg <package> <version>
+# scripts/Build-Pkg -prefix /opt/<package>-<version> <package>=<package>-<version>
+# scripts/Update-Pkg <package> $VER
+```
+
+**Preventing rebuild of package with build errors**
+```
+# sed -i 's/ ERROR$//' /var/adm/cache/<package>
+```
+
+**Trigger rebuild of package when building a target**
+```
+# rm build/.../var/adm/logs/<phase>-<package>.log
 ```
