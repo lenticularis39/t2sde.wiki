@@ -1,6 +1,6 @@
 Note: all of these should be done in the /usr/src/t2-trunk directory.
 
-## Basic
+## Basic package management
 
 **Installing a new package (dependency auto-resolution)**
 ```
@@ -33,7 +33,7 @@ Note: all of these should be done in the /usr/src/t2-trunk directory.
 # mine -r <package>
 ```
 
-## More advanced
+## Advanced package management
 
 **Installing another version of package into /opt**
 ```
