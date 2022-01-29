@@ -52,10 +52,3 @@ Note: all of these should be done in the /usr/src/t2-trunk directory.
 ```
 # rm build/.../var/adm/logs/<phase>-<package>.log
 ```
-
-**Add custom option/package version to config**
-Note: the custom desc file is merged with other ones like the original package desc file
-```
-# mkdir -p config/<config>/package/<package>
-# vi config/<config>/package/<package>/package.desc
-```
