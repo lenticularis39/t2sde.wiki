@@ -52,3 +52,17 @@ Note: all of these should be done in the /usr/src/t2-trunk directory.
 ```
 # rm build/.../var/adm/logs/<phase>-<package>.log
 ```
+
+## Sideloading T2 packages on another Linux distribution
+
+You need to have these packages installed: zstd, curl, bash with plugin support, gawk, subversion (to download T2 source). Then proceed configuring with `scripts/Config`, adding `-I/opt/t2/include` and `-L/opt/t2/lib` (and/or `-L/opt/t2/lib64`) to additional GCC flags. You also have to add `/opt/t2/lib` and/or `/opt/t2/lib64` into `/etc/ld.so.conf` or create a separate `/etc/ld.so.conf.d/t2.conf` file for it and run `ldconfig` as root.
+
+Then you can build packages like this (you'll have to manage dependencies yourself):
+
+```
+scripts/Download <package>
+scripts/Build-Pkg -prefix /opt/t2 <package>
+```
+
+Known problems:
+- Some packages install things in root directly without the prefix, this might interfere with your distro's packages
