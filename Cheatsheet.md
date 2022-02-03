@@ -71,3 +71,5 @@ scripts/Build-Pkg -prefix /opt/t2 <package>
 
 Known problems:
 - Some packages install things in root directly without the prefix, this might interfere with your distro's packages
+
+If you're not afraid of adjusting stuff, you can also try this on other Unix systems (Solaris, HP-UX, macOS, ...). For macOS also see René Rebe's YouTube channel.
