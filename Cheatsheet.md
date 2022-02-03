@@ -2,6 +2,11 @@ Note: all of these should be done in the /usr/src/t2-trunk directory.
 
 ## Basic package management
 
+**Editing/generating default config**
+```
+# scripts/Config
+```
+
 **Installing a new package (dependency auto-resolution)**
 ```
 # scripts/Emerge-Pkg <package>
